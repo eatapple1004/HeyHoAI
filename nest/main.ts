@@ -138,6 +138,22 @@ async function bootstrap() {
     return next();
   });
 
+  // /company/* = 도피아 회사 홈페이지 검토본(scripts/company-site 로 빌드) — **dev 전용**, /inu 와 같은 방식(src/index.js·nest/main.ts 양쪽).
+  server.use('/company', (req: any, res: any, next: any) => {
+    if ((process.env.NODE_ENV || 'development') !== 'development') return res.status(404).end();
+    if (req.originalUrl === '/company' || req.originalUrl.startsWith('/company?')) return res.redirect(301, '/company/' + req.originalUrl.slice(8));
+    const root = path.join(PUBLIC_DIR, 'company');
+    const dir = path.join(root, path.normalize(req.path));
+    if (dir !== root && !dir.startsWith(root + path.sep)) return res.status(404).end();
+    const index = path.join(dir, 'index.html');
+    if (!req.path.endsWith('/') && !path.extname(req.path) && fs.existsSync(index)) {
+      const q = req.originalUrl.indexOf('?');
+      return res.redirect(301, (q < 0 ? req.originalUrl : req.originalUrl.slice(0, q)) + '/' + (q < 0 ? '' : req.originalUrl.slice(q)));
+    }
+    if (req.path.endsWith('/') && fs.existsSync(index)) return res.sendFile(index);
+    return next();
+  });
+
 
   // (10-18) 사진·영상·폰트는 Cloudflare 가 캐시하도록(기본 max-age=0 이라 매번 서버 재확인 → 장당 0.5~1초)
   // eslint-disable-next-line @typescript-eslint/no-var-requires

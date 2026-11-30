@@ -185,6 +185,22 @@ app.use('/inu', (req, res, next) => {
   next();
 });
 
+// /company/* = 도피아 회사 홈페이지 검토본(scripts/company-site 로 빌드) — **dev 전용**, /inu 와 같은 방식(src/index.js·nest/main.ts 양쪽).
+app.use('/company', (req, res, next) => {
+  if ((process.env.NODE_ENV || 'development') !== 'development') return res.status(404).end();
+  if (req.originalUrl === '/company' || req.originalUrl.startsWith('/company?')) return res.redirect(301, '/company/' + req.originalUrl.slice(8));
+  const root = path.join(PUBLIC_DIR, 'company');
+  const dir = path.join(root, path.normalize(req.path));
+  if (dir !== root && !dir.startsWith(root + path.sep)) return res.status(404).end();
+  const index = path.join(dir, 'index.html');
+  if (!req.path.endsWith('/') && !path.extname(req.path) && fs.existsSync(index)) {
+    const q = req.originalUrl.indexOf('?');
+    return res.redirect(301, (q < 0 ? req.originalUrl : req.originalUrl.slice(0, q)) + '/' + (q < 0 ? '' : req.originalUrl.slice(q)));
+  }
+  if (req.path.endsWith('/') && fs.existsSync(index)) return res.sendFile(index);
+  next();
+});
+
 // public 디렉터리의 공유 자원 (editor-core.css / editor-core.js 등)
 // .html 등 페이지 자체는 위 클린 URL 라우트 / /heyhoai/* 라우트에서 sendFile로 서빙한다.
 app.use(express.static(path.join(__dirname, '..', 'public'), { index: false, setHeaders: require('./lib/staticCache').setStaticCache })); // (10-18) 사진·영상 CDN 캐시

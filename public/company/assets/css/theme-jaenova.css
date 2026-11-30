@@ -1,0 +1,181 @@
+/* V2 · 다크 프리미엄 — 재노바 아너스 V1 디자인 시스템을 따름
+   차콜 블랙 #05070C / 딥 네이비 #0D1526 교차 · 샴페인 골드 #C9A227 하나만 포인트
+   제목 Cormorant Garamond + Noto Serif KR · 본문 Inter + Noto Sans KR
+   섹션 제목 = 골드 키커 → 큰 제목 → 골드 구분선 → 본문 */
+.theme-jaenova {
+  --bg: #05070c;
+  --paper: #0d1526;
+  --tint: #0d1526;
+  --ink: #f2efe8;
+  --ink2: #b7b2a6;
+  --muted: #8a867b;
+  --line: rgba(242, 239, 232, .12);
+  --accent: #c9a227;
+  --accent-soft: rgba(201, 162, 39, .14);
+  --accent-dark: #c9a227;
+  --gold-lt: #e3c65f;
+  --dark: #0d1526;
+  --radius: 4px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .04), 0 30px 60px -28px rgba(0, 0, 0, .9);
+  --serif: "Cormorant Garamond", "Noto Serif KR", "Times New Roman", serif;
+  --display: "Cormorant Garamond", "Noto Serif KR", serif;
+  font-family: Inter, "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.theme-jaenova h1, .theme-jaenova h2, .theme-jaenova h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; }
+.theme-jaenova .hero h1, .theme-jaenova .dt-head h1, .theme-jaenova .ab-head h1 { font-weight: 500; letter-spacing: -.015em; line-height: 1.25; }
+.theme-jaenova .l2 { color: var(--accent); }
+.theme-jaenova ::selection { background: var(--accent); color: #05070c; }
+
+/* 키커 · 골드 구분선 */
+.theme-jaenova .kicker { font-family: Inter, sans-serif; font-size: 12.5px; font-weight: 600; letter-spacing: .2em; color: var(--accent); }
+.theme-jaenova .k-no { color: var(--ink); font-family: var(--serif); font-size: 17px; font-weight: 600; letter-spacing: 0; }
+.theme-jaenova .k-line { background: var(--accent); width: 40px; height: 1px; }
+.theme-jaenova .sec-head h2::after, .theme-jaenova .sec-head h1::after, .theme-jaenova .about-in h2::after, .theme-jaenova .contact h2::after { content: ""; display: block; width: 56px; height: 1px; background: var(--accent); margin-top: 24px; }
+.theme-jaenova .contact h2::after { margin-left: auto; margin-right: auto; }
+
+/* 머리글 */
+.theme-jaenova .hd { background: rgba(5, 7, 12, .82); }
+.theme-jaenova .hd.is-scrolled { border-bottom-color: rgba(201, 162, 39, .25); }
+.theme-jaenova .logo { font-family: var(--serif); font-weight: 600; font-size: 21px; letter-spacing: .16em; }
+.theme-jaenova .gnb a { color: #cfcabe; font-size: 15px; }
+.theme-jaenova .gnb a:hover, .theme-jaenova .gnb a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); }
+.theme-jaenova .menu-btn i { background: var(--ink); }
+
+/* 버튼 — 각진 금색 */
+.theme-jaenova .btn { border-radius: 0; letter-spacing: .02em; }
+.theme-jaenova .btn-solid { background: var(--accent); color: #05070c; }
+.theme-jaenova .btn-solid:hover { background: var(--gold-lt); }
+.theme-jaenova .btn-line { border-color: rgba(242, 239, 232, .5); color: var(--ink); }
+.theme-jaenova .btn-line:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+.theme-jaenova .link-more { color: var(--accent); letter-spacing: .02em; }
+
+/* 배경 글자 · 격자 */
+.theme-jaenova .bgword { font-family: var(--serif); font-weight: 600; -webkit-text-stroke-color: rgba(201, 162, 39, .1); letter-spacing: 0; }
+.theme-jaenova .hero-grid { background-image: linear-gradient(rgba(201, 162, 39, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(201, 162, 39, .09) 1px, transparent 1px); opacity: 1; }
+.theme-jaenova .hero { background: radial-gradient(ellipse 80% 70% at 75% 30%, #0f1a30 0%, #05070c 70%); }
+
+/* 섹션 교차 — 블랙 / 네이비 */
+.theme-jaenova .sec-tint, .theme-jaenova .sec-dark, .theme-jaenova .page-dark, .theme-jaenova .facts, .theme-jaenova .contact { background: #0d1526; }
+.theme-jaenova .page-dark { border-bottom: 1px solid rgba(201, 162, 39, .2); }
+.theme-jaenova .sec-dark .k-no, .theme-jaenova .page-dark .k-no { color: var(--ink); }
+
+/* 장치 프레임 */
+.theme-jaenova .frame-browser { background: #0d1526; border-color: rgba(242, 239, 232, .1); }
+.theme-jaenova .fb-bar { background: #111b31; border-bottom-color: rgba(242, 239, 232, .08); }
+.theme-jaenova .fb-bar i { background: rgba(242, 239, 232, .22); }
+.theme-jaenova .frame-phone { background: #000; box-shadow: 0 0 0 1px rgba(242, 239, 232, .12), var(--shadow); }
+.theme-jaenova .pj-media:hover .frame-browser, .theme-jaenova .hs-media:hover .frame-browser, .theme-jaenova .card-media:hover .frame-browser { box-shadow: 0 0 0 1px rgba(201, 162, 39, .45), 0 34px 70px -28px rgba(0, 0, 0, .95); }
+
+/* 첫 화면 슬라이더 */
+.theme-jaenova .hero-cap b { color: var(--ink); font-family: var(--serif); font-size: 18px; font-weight: 600; }
+.theme-jaenova .hs-bar { background: rgba(242, 239, 232, .15); }
+.theme-jaenova .hs-bar i { background: var(--accent); }
+.theme-jaenova .hs-tab[aria-selected="true"] { color: var(--accent); }
+.theme-jaenova .hs-tab-no { font-family: var(--serif); font-size: 15px; }
+.theme-jaenova .hs-pause { background: transparent; border-color: rgba(242, 239, 232, .3); }
+.theme-jaenova .hs-pause span { border-color: var(--ink); }
+.theme-jaenova .hs-pause.is-paused span { border-left-color: var(--ink); border-top-color: transparent; border-bottom-color: transparent; }
+
+/* 대표 프로젝트 */
+.theme-jaenova .pj { border-top-color: var(--line); }
+.theme-jaenova .pj-bigno { font-family: var(--serif); font-weight: 600; -webkit-text-stroke: 1px var(--accent); opacity: .7; }
+.theme-jaenova .pj-meta { color: var(--accent); letter-spacing: .04em; }
+.theme-jaenova .pj h3 { font-size: clamp(26px, 2.8vw, 36px); }
+.theme-jaenova .pj-client { color: var(--muted); }
+
+/* 공간 시안 */
+.theme-jaenova .space { background: #0d1526; border-color: var(--line); }
+.theme-jaenova .building::before { border-color: rgba(242, 239, 232, .6); }
+.theme-jaenova .floor { border-color: rgba(242, 239, 232, .6); background: transparent; }
+.theme-jaenova .floor + .floor { background: rgba(201, 162, 39, .1); }
+.theme-jaenova .floor-no { font-family: var(--serif); color: var(--accent); font-size: 34px; font-weight: 600; }
+.theme-jaenova .floor-name { font-family: var(--serif); font-size: 20px; }
+.theme-jaenova .ground { background: rgba(242, 239, 232, .6); }
+.theme-jaenova .dv li { border-color: var(--line); }
+
+/* 그 밖의 작업 */
+.theme-jaenova .others { border-top-color: var(--line); }
+.theme-jaenova .rows li { border-bottom-color: var(--line); }
+.theme-jaenova .row-type { color: var(--accent); }
+.theme-jaenova .row-client { font-family: var(--serif); font-size: 18px; }
+
+/* 숫자 띠 */
+.theme-jaenova .facts { border-top: 1px solid rgba(201, 162, 39, .2); border-bottom: 1px solid rgba(201, 162, 39, .2); }
+.theme-jaenova .fact { border-left-color: var(--line); }
+.theme-jaenova .fact-v b { font-family: var(--serif); font-weight: 500; color: var(--accent); font-size: clamp(56px, 6vw, 88px); }
+.theme-jaenova a.fact:hover { background: rgba(201, 162, 39, .06); }
+
+/* 서비스 */
+.theme-jaenova .svc { background: #05070c; border: 1px solid var(--line); }
+.theme-jaenova .svc:hover { border-color: rgba(201, 162, 39, .6); box-shadow: none; }
+.theme-jaenova .svc > .svc-no { font-family: var(--serif); font-size: 22px; font-weight: 600; }
+.theme-jaenova .svc h3 { font-size: 22px; }
+.theme-jaenova .svc-cases { border-top-color: var(--line); }
+.theme-jaenova .svc-cases a:hover { color: var(--accent); }
+
+/* 진행 단계 — 재노바 '계획을 현실로' 그대로 */
+.theme-jaenova .ps-dot { border-color: var(--accent); color: var(--accent); font-family: var(--serif); font-size: 18px; font-weight: 600; }
+.theme-jaenova .ps li:hover .ps-dot { background: var(--accent); color: #05070c; }
+.theme-jaenova .ps li:not(:last-child)::before { background: linear-gradient(90deg, rgba(201, 162, 39, .6), rgba(201, 162, 39, .12)); }
+.theme-jaenova .ps-en { font-family: var(--serif); font-size: 18px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); }
+.theme-jaenova .ps h3 { font-family: Inter, "Noto Sans KR", sans-serif; font-weight: 600; font-size: 16px; }
+
+/* 소개 · 문의 */
+.theme-jaenova .about-body { color: var(--ink2); }
+.theme-jaenova .contact { text-align: center; border-top: 1px solid rgba(201, 162, 39, .2); }
+.theme-jaenova .contact-in { margin: 0 auto; }
+.theme-jaenova .contact h2 { font-weight: 500; }
+.theme-jaenova .contact p { margin-left: auto; margin-right: auto; max-width: 36em; }
+.theme-jaenova .contact-act { justify-content: center; }
+.theme-jaenova .contact .btn-solid { background: var(--accent); color: #05070c; }
+.theme-jaenova .contact .btn-solid:hover { background: var(--gold-lt); }
+
+/* 바닥글 */
+.theme-jaenova .ft { background: #03050a; border-top-color: rgba(201, 162, 39, .18); }
+.theme-jaenova .logo-txt { font-family: var(--serif); font-size: 19px; letter-spacing: .16em; }
+
+/* 전체 프로젝트 · 상세 · 소개 */
+.theme-jaenova .card-go { background: var(--accent); color: #05070c; border-radius: 0; }
+.theme-jaenova .card-t { font-size: clamp(24px, 2.4vw, 30px); }
+.theme-jaenova .dt-cols { border-top-color: var(--line); }
+.theme-jaenova .step-no { color: var(--accent); font-family: var(--serif); font-size: 18px; letter-spacing: .04em; }
+.theme-jaenova .did li { border-bottom-color: var(--line); }
+.theme-jaenova .did li::before { color: var(--accent); font-family: var(--serif); font-size: 17px; top: 12px; }
+.theme-jaenova .did li:first-child::before { top: -2px; }
+.theme-jaenova .note { background: #0d1526; border-left-color: var(--accent); border-radius: 0; }
+.theme-jaenova .dt-svc a { background: transparent; border-color: var(--line); color: var(--ink); border-radius: 0; }
+.theme-jaenova .dt-svc a:hover { border-color: var(--accent); color: var(--accent); }
+.theme-jaenova .dt-next a { border-top-color: var(--line); }
+.theme-jaenova .dt-next b { font-family: var(--serif); font-weight: 600; }
+.theme-jaenova .dt-next a:hover b { color: var(--accent); }
+.theme-jaenova .ab-sec { border-top-color: var(--line); }
+.theme-jaenova .principles li { background: #0d1526; border: 1px solid var(--line); border-radius: 0; }
+.theme-jaenova .co-table { border-top-color: var(--accent); }
+.theme-jaenova .co-table div { border-bottom-color: var(--line); }
+.theme-jaenova .crumb a { color: var(--muted); }
+
+/* 모바일 */
+.theme-jaenova .mbar { background: var(--accent); color: #05070c; border-radius: 0; }
+@media (max-width: 900px) {
+  .theme-jaenova .gnb { background: #05070c; border-bottom-color: rgba(201, 162, 39, .25); }
+  .theme-jaenova .gnb a { border-bottom-color: var(--line); }
+  .theme-jaenova .gnb a[aria-current="page"] { color: var(--accent); }
+}
+@media (max-width: 1080px) {
+  .theme-jaenova .fact:nth-child(n+3) { border-top-color: var(--line); }
+}
+@media (max-width: 640px) {
+  .theme-jaenova .fact, .theme-jaenova .fact:nth-child(3) { border-top-color: var(--line); }
+}
+
+/* 숫자는 가지런한 숫자(lining)로 — Cormorant 기본 old-style 은 01 이 OI 처럼 보임 */
+.theme-jaenova .pj-bigno, .theme-jaenova .k-no, .theme-jaenova .ps-dot, .theme-jaenova .svc-no, .theme-jaenova .step-no,
+.theme-jaenova .fact-v b, .theme-jaenova .floor-no, .theme-jaenova .hs-tab-no, .theme-jaenova .did li::before, .theme-jaenova .bgword { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+.theme-jaenova .fp-pin, .theme-jaenova .fp-chip.is-active { color: #05070c; }
+.theme-jaenova .fp-chip.is-active .fp-no { color: #05070c; background: rgba(5, 7, 12, .15); }
+.theme-jaenova .fp-floor { font-family: var(--serif); font-weight: 600; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+.theme-jaenova .fp-chip { border-radius: 0; }
+.theme-jaenova .floor-tag b { font-family: var(--serif); }
