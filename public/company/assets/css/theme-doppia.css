@@ -1,0 +1,207 @@
+/* V3 · 도피아 오리지널 — "들은 이야기 → 결과물"
+   색: 도피아 앱의 검정 #07070c · 보라 #6a40e0 / #a394ee · 핑크 #d9608f
+   형태: 로고의 깎인 면(facet)을 모서리 잘린 프레임·버튼·마름모로 */
+.theme-doppia {
+  --bg: #07070c;
+  --paper: #12121b;
+  --tint: #0c0c13;
+  --ink: #edecf5;
+  --ink2: #b4b3c8;
+  --muted: #85849c;
+  --line: rgba(237, 236, 245, .09);
+  --accent: #9b7cf6;
+  --accent-soft: rgba(106, 64, 224, .18);
+  --accent-dark: #a394ee;
+  --brand: #6a40e0;
+  --pink: #d9608f;
+  --dark: #0c0c13;
+  --radius: 6px;
+  --cut: 18px;
+  --grad: linear-gradient(110deg, #ffffff 0%, #cfc4fa 30%, #a394ee 58%, #d9608f 100%);
+  --grad-btn: linear-gradient(110deg, #6a40e0 0%, #8d5ad8 55%, #d9608f 100%);
+  --shadow: 0 30px 70px -30px rgba(106, 64, 224, .45);
+  background: var(--bg);
+  color: var(--ink);
+}
+.theme-doppia h1, .theme-doppia h2, .theme-doppia h3 { font-weight: 800; letter-spacing: -.04em; }
+.theme-doppia ::selection { background: var(--brand); color: #fff; }
+.gtext, .theme-doppia .l2, .theme-doppia .contact h2, .theme-doppia .fact-v b, .theme-doppia .pj-bigno, .theme-doppia .floor-no, .theme-doppia .logo span, .theme-doppia .logo-txt {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+}
+
+/* 깎인 면 */
+.theme-doppia .frame-browser { border-radius: 0; border: 0; background: #12121b; box-shadow: none; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.theme-doppia .fb-bar { background: #191925; border-bottom-color: var(--line); }
+.theme-doppia .fb-bar i { background: rgba(237, 236, 245, .2); }
+.theme-doppia .fb-bar i:first-child { background: var(--brand); }
+.theme-doppia .frame-phone { background: #000; box-shadow: 0 0 0 1px rgba(163, 148, 238, .25), var(--shadow); }
+.theme-doppia .pj-media:hover .frame-browser, .theme-doppia .hs-media:hover .frame-browser, .theme-doppia .card-media:hover .frame-browser { box-shadow: none; filter: drop-shadow(0 20px 40px rgba(106, 64, 224, .35)); }
+
+/* 키커 — 마름모 */
+.theme-doppia .kicker { color: var(--accent-dark); letter-spacing: .18em; }
+.theme-doppia .k-no { color: var(--ink); }
+.theme-doppia .k-line { width: 9px; height: 9px; background: var(--grad-btn); transform: rotate(45deg); }
+
+/* 머리글 */
+.theme-doppia .hd { background: rgba(7, 7, 12, .78); }
+.theme-doppia .hd.is-scrolled { border-bottom-color: var(--line); }
+.theme-doppia .logo { font-weight: 850; font-size: 19px; letter-spacing: .02em; }
+.theme-doppia .gnb a { color: var(--ink2); }
+.theme-doppia .gnb a:hover, .theme-doppia .gnb a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.theme-doppia .menu-btn i { background: var(--ink); }
+
+/* 버튼 — 그라데이션 + 깎인 모서리 */
+.theme-doppia .btn { border-radius: 0; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+.theme-doppia .btn-solid, .theme-doppia .contact .btn-solid { background: var(--grad-btn); color: #fff; }
+.theme-doppia .btn-solid:hover, .theme-doppia .contact .btn-solid:hover { background: var(--grad-btn); filter: brightness(1.15); }
+.theme-doppia .btn-line { border: 0; background: #1b1b27; color: var(--ink); }
+.theme-doppia .btn-line:hover { background: var(--brand); color: #fff; }
+.theme-doppia .link-more { color: var(--accent); }
+
+/* 배경 글자 */
+.theme-doppia .bgword { -webkit-text-stroke-color: rgba(163, 148, 238, .09); }
+
+/* ---------- 첫 화면: 들은 이야기 → 결과물 ---------- */
+.theme-doppia .hero { padding: 64px 0 96px; background:
+  radial-gradient(ellipse 50% 45% at 85% 20%, rgba(106, 64, 224, .28), transparent 70%),
+  radial-gradient(ellipse 40% 35% at 10% 90%, rgba(217, 96, 143, .14), transparent 70%), var(--bg); }
+.theme-doppia .hero-grid { background-image: linear-gradient(rgba(237, 236, 245, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(237, 236, 245, .05) 1px, transparent 1px); opacity: 1; }
+.theme-doppia .hero-in { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+.theme-doppia .hero-txt { max-width: 980px; }
+.theme-doppia .hero-kicker { color: var(--accent-dark); }
+.theme-doppia .hero h1 { font-size: clamp(38px, 6vw, 82px); line-height: 1.12; letter-spacing: -.045em; }
+.theme-doppia .hero-lead { color: var(--ink2); max-width: 40em; }
+
+.bm { display: grid; grid-template-columns: minmax(0, 4fr) 72px minmax(0, 8fr); align-items: center; }
+.bm-label { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; color: var(--muted); margin-bottom: 14px; }
+.bm-in { position: relative; padding: 32px 30px 36px; background: #12121b; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%); }
+.bm-in::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--grad-btn); }
+.bm-text { font-size: clamp(20px, 2.1vw, 28px); font-weight: 700; line-height: 1.5; letter-spacing: -.03em; min-height: 4.5em; }
+.bm-text [data-type].is-typing::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 3px; vertical-align: -.15em; background: var(--accent); animation: caret .7s steps(2) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.bm-arrow { position: relative; height: 2px; margin: 0 10px; background: var(--grad-btn); }
+.bm-arrow i { position: absolute; right: -2px; top: 50%; width: 12px; height: 12px; background: var(--pink); transform: translateY(-50%) rotate(45deg); }
+.bm-out .bm-label { color: var(--accent-dark); }
+.theme-doppia .hero-cap { margin-top: 22px; padding-left: calc(33.3% + 24px); }
+.theme-doppia .hero-cap b { color: var(--ink); font-size: 16px; }
+.theme-doppia .hs-ctrl { margin-top: 30px; }
+.theme-doppia .hs-tab { color: var(--muted); }
+.theme-doppia .hs-tab[aria-selected="true"] { color: var(--ink); }
+.theme-doppia .hs-bar { background: rgba(237, 236, 245, .12); }
+.theme-doppia .hs-bar i { background: var(--grad-btn); }
+.theme-doppia .hs-pause { background: #12121b; border-color: var(--line); }
+.theme-doppia .hs-pause span { border-color: var(--ink); }
+.theme-doppia .hs-pause.is-paused span { border-left-color: var(--ink); border-top-color: transparent; border-bottom-color: transparent; }
+.theme-doppia .hs-strip img { border-radius: 0; }
+
+/* ---------- 대표 프로젝트 ---------- */
+.theme-doppia .pj { border-top-color: var(--line); }
+.theme-doppia .pj-bigno { -webkit-text-stroke: 0; opacity: 1; font-weight: 900; }
+.pj-brief, .dt-brief { position: relative; margin: 4px 0 22px; padding: 16px 18px 18px 20px; background: #12121b; font-size: 17px; font-weight: 600; line-height: 1.6; color: var(--ink); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%); }
+.pj-brief::before, .dt-brief::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--grad-btn); }
+.pj-brief span, .dt-brief span { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
+.dt-brief { max-width: 40em; margin-top: 28px; font-size: 19px; }
+.theme-doppia .pj-meta { color: var(--accent); }
+.theme-doppia .media-note { color: var(--muted); }
+
+/* 공간 시안 */
+.theme-doppia .space { background: #12121b; border: 0; border-radius: 0; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.theme-doppia .building::before, .theme-doppia .floor { border-color: rgba(237, 236, 245, .55); }
+.theme-doppia .floor { background: transparent; }
+.theme-doppia .floor + .floor { background: rgba(106, 64, 224, .2); }
+.theme-doppia .ground { background: rgba(237, 236, 245, .55); }
+.theme-doppia .dv li { border-color: var(--line); }
+
+/* 그 밖의 작업 */
+.theme-doppia .others { border-top-color: var(--line); }
+.theme-doppia .rows li { border-bottom-color: var(--line); }
+.theme-doppia .row-type { color: var(--accent); }
+
+/* 숫자 띠 */
+.theme-doppia .facts { background: var(--tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.theme-doppia .fact { border-left-color: var(--line); }
+.theme-doppia .fact-v b { font-weight: 900; }
+.theme-doppia a.fact:hover { background: rgba(106, 64, 224, .1); }
+
+/* ---------- 서비스: 이런 이야기라면 → 이런 결과물 ---------- */
+.theme-doppia .sec-tint { background: var(--tint); }
+.theme-doppia .svc { background: #12121b; border: 0; border-radius: 0; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+.theme-doppia .svc:hover { box-shadow: none; transform: translateY(-6px); background: #171724; }
+.svc-ask { margin: -28px -24px 22px; padding: 24px 24px 22px; background: linear-gradient(180deg, rgba(106, 64, 224, .22), rgba(106, 64, 224, .06)); font-size: 17.5px; font-weight: 700; line-height: 1.5; letter-spacing: -.02em; color: var(--ink); position: relative; }
+.svc-ask span { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--accent-dark); }
+.svc-ask::after { content: "↓"; position: absolute; left: 24px; bottom: -14px; width: 28px; height: 28px; display: grid; place-items: center; background: var(--grad-btn); color: #fff; font-size: 14px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.theme-doppia .svc > .svc-no { margin-top: 10px; margin-bottom: 14px; color: var(--accent); }
+.theme-doppia .svc > p { color: var(--ink2); }
+.theme-doppia .svc-cases { border-top-color: var(--line); }
+.theme-doppia .svc-cases a:hover { color: var(--accent-dark); }
+
+/* 진행 단계 — 마름모 */
+.theme-doppia .sec-dark { background: var(--bg); }
+.theme-doppia .ps-dot { border: 0; border-radius: 0; background: #1b1b27; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: 60px; height: 60px; font-family: inherit; font-weight: 800; }
+.theme-doppia .ps li:hover .ps-dot { background: var(--grad-btn); color: #fff; border: 0; }
+.theme-doppia .ps li:not(:last-child)::before { top: 30px; left: 68px; background: linear-gradient(90deg, rgba(163, 148, 238, .6), rgba(217, 96, 143, .1)); }
+.theme-doppia .ps-en { color: var(--accent-dark); }
+
+/* 소개 · 문의 · 바닥글 */
+.theme-doppia .about-body { color: var(--ink2); }
+.theme-doppia .contact { background: radial-gradient(ellipse 60% 70% at 50% 120%, rgba(106, 64, 224, .35), transparent 70%), var(--tint); border-top: 1px solid var(--line); }
+.theme-doppia .contact h2 { font-weight: 900; }
+.theme-doppia .ft { background: #050509; border-top-color: var(--line); }
+
+/* 서브 페이지 */
+.theme-doppia .page-dark { background: radial-gradient(ellipse 50% 80% at 90% 0%, rgba(106, 64, 224, .25), transparent 70%), var(--tint); border-bottom: 1px solid var(--line); }
+.theme-doppia .page-dark .kicker { color: var(--accent-dark); }
+.theme-doppia .card-go { background: var(--grad-btn); border-radius: 0; }
+.theme-doppia .dt-cols { border-top-color: var(--line); }
+.theme-doppia .step-no { color: var(--accent); }
+.theme-doppia .did li { border-bottom-color: var(--line); }
+.theme-doppia .did li::before { color: var(--accent); }
+.theme-doppia .note { background: #12121b; border-left-color: var(--accent); border-radius: 0; }
+.theme-doppia .dt-svc a { background: #12121b; border-color: var(--line); color: var(--ink); border-radius: 0; }
+.theme-doppia .dt-next a { border-top-color: var(--line); }
+.theme-doppia .ab-sec { border-top-color: var(--line); }
+.theme-doppia .principles li { background: #12121b; border-radius: 0; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+.theme-doppia .co-table { border-top-color: var(--accent); }
+.theme-doppia .co-table div { border-bottom-color: var(--line); }
+.theme-doppia .ver-card img { border-radius: 0; }
+
+/* 모바일 */
+.theme-doppia .mbar { background: var(--grad-btn); border-radius: 0; clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); box-shadow: none; }
+@media (max-width: 900px) {
+  .theme-doppia .gnb { background: var(--bg); border-bottom-color: var(--line); }
+  .theme-doppia .gnb a { border-bottom-color: var(--line); }
+  .bm { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .bm-arrow { width: 2px; height: 36px; margin: 0 0 0 28px; background: var(--grad-btn); }
+  .bm-arrow i { right: auto; left: 50%; top: auto; bottom: -4px; transform: translateX(-50%) rotate(45deg); }
+  .bm-out { margin-top: 18px; }
+  .bm-text { min-height: 0; }
+  .theme-doppia .hero-cap { padding-left: 0; }
+}
+@media (max-width: 1080px) { .theme-doppia .fact:nth-child(n+3) { border-top-color: var(--line); } }
+@media (max-width: 640px) {
+  .theme-doppia .fact, .theme-doppia .fact:nth-child(3) { border-top-color: var(--line); }
+  .bm-in { padding: 22px 20px 24px; }
+  .svc-ask { font-size: 16.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .bm-text [data-type].is-typing::after { animation: none; } }
+@media (min-width: 641px) { .svc-ask { min-height: 128px; } }
+.theme-doppia .fp-pin { background: var(--brand); }
+.theme-doppia .fp-chip { background: #12121b; border-radius: 0; }
+.theme-doppia .fp-chip.is-active { background: var(--grad-btn); border-color: transparent; }
+.theme-doppia .fp-floor { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-family: inherit; font-weight: 900; }
+.theme-doppia .floor-img { border-color: rgba(237, 236, 245, .55); }
+
+/* 언론 보도 (미미팜 상세) */
+.press { margin: 56px 0 8px; }
+.press h3 { font-size: 22px; margin: 0 0 6px; }
+.press-lead { margin: 0 0 18px; color: var(--muted); font-size: 15px; }
+.press ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.press a { position: relative; display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 22px 22px 20px 24px; background: #12121b; color: var(--ink); text-decoration: none; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); transition: background .2s, transform .2s; }
+.press a::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--grad-btn); }
+.press a:hover, .press a:focus-visible { background: #1a1826; transform: translateY(-2px); }
+.pr-meta { font-size: 12px; font-weight: 700; letter-spacing: .08em; color: var(--accent-dark); }
+.pr-title { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; }
+.pr-sum { font-size: 15px; line-height: 1.65; color: var(--ink2); }
+.pr-go { margin-top: auto; padding-top: 4px; font-size: 14px; font-weight: 600; color: var(--accent); }
+@media (max-width: 760px) { .press ul { grid-template-columns: 1fr; } .pr-title { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .press a { transition: none; } .press a:hover { transform: none; } }
