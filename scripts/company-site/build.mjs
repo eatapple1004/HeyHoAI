@@ -263,7 +263,7 @@ function home() {
 <section class="sec sec-proj" id="projects" aria-labelledby="projects-t">
   <span class="bgword" aria-hidden="true">PROJECTS</span>
   <div class="wrap">
-    ${secHead({ no: '01', en: 'Projects', title: '대표 프로젝트', lead: '말로 설명하던 사업과 공간을, 직접 보고 써 볼 수 있는 결과물로 만든 작업들입니다.', id: 'projects-t' })}
+    ${secHead({ no: '01', en: 'Projects', title: '대표 프로젝트', lead: '웹사이트, 공간 시안, 영상, 앨범 — 실제로 만들어 전달한 작업들입니다.', id: 'projects-t' })}
     <div class="pj-list">${feat}</div>
     <div class="others">
       <h3 class="others-t" data-reveal>그 밖의 작업</h3>
